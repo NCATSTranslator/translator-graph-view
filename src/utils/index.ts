@@ -4,6 +4,13 @@ export {
   getPrimaryType,
 } from './colorGenerator';
 
+export {
+  NODE_COLOR_PALETTE,
+  NODE_TYPE_COLOR_GROUPS,
+  getNodeTypeColor,
+} from './nodeColors';
+export type { NodeColorGroup } from './nodeColors';
+
 export { cn } from './cn';
 
 export { getNodeTypeIcon } from './utils';
