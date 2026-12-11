@@ -18,14 +18,13 @@
   box-shadow: none;
   cursor: pointer;
   transition: box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease,
-    background-color 0.2s ease;
-  &:hover {
-    background-color: var(--tgv-node-bg-hover, var(--tgv-node-bg, #DCDCE6));
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  }
-
+    background-color 0.2s ease, color 0.2s ease;
+  // With no client color the hover var is unset too, so the default node
+  // darkens to #C0C0C9; a client color without a hover shade stays put because
+  // GraphNode always sets both vars together.
+  &:hover,
   &.hovered {
-    background-color: var(--tgv-node-bg-hover, var(--tgv-node-bg, #DCDCE6));
+    background-color: var(--tgv-node-bg-hover, #C0C0C9);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   }
 
@@ -35,9 +34,18 @@
     pointer-events: none;
   }
 
+  // Selected nodes invert: a dark fill with the label and icon painted in the
+  // node's resting type color.
   &.selected {
+    background-color: #524F81;
+    color: var(--tgv-node-bg, #DCDCE6);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     transform: scale(1.05);
+
+    &:hover,
+    &.hovered {
+      background-color: #6C6994;
+    }
   }
 }
 
@@ -54,12 +62,18 @@
     width: 24px;
     height: 24px;
   }
+
+  // The built-in icons hard-code this fill; route it through currentColor so
+  // they track the label color.
+  svg [fill='#202124'] {
+    fill: currentColor;
+  }
 }
 
 .label {
   font-size: 12px;
   font-weight: 800;
-  color: #202124;
+  color: inherit;
   text-align: center;
   overflow: hidden;
   text-overflow: ellipsis;

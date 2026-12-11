@@ -291,10 +291,35 @@ a Biolink CURIE; full types are on `node.types`.
 - Omit `hoverBackground` to reuse `background` on hover.
 - Return `null` or `undefined` to leave that node on the default background.
 
-With no renderer supplied, every node keeps the default `#DCDCE6` background, so
-adding the prop is opt-in per node. Colors are applied as the `--tgv-node-bg` and
-`--tgv-node-bg-hover` custom properties, and the hover background also applies
-when a node is hovered externally via `hoveredNodeId`.
+With no renderer supplied, every node keeps the default `#DCDCE6` background
+(`#C0C0C9` on hover), so adding the prop is opt-in per node. Colors are applied as
+the `--tgv-node-bg` and `--tgv-node-bg-hover` custom properties, and the hover
+background also applies when a node is hovered externally via `hoveredNodeId`.
+
+The library exports a ready-made palette, `getNodeTypeColor`, that can be passed
+straight through:
+
+```tsx
+import { GraphView, getNodeTypeColor } from 'translator-graph-view';
+
+<GraphView
+  data={data}
+  elkWorkerUrl={elkWorkerUrl}
+  getNodeColor={getNodeTypeColor}
+/>
+```
+
+| Group | Types | Background | Hover |
+|-------|-------|------------|-------|
+| Disease | `Disease`, `DiseaseOrPhenotypicFeature` | `#F08CB9` | `#D17CA3` |
+| Drug/Chemical | `Drug`, `ChemicalEntity`, `SmallMolecule`, `MolecularMixture`, `ChemicalMixture` | `#EECC74` | `#CFB268` |
+| Biological Process | `Pathway`, `BiologicalProcess`, `PhysiologicalProcess`, `PathologicalProcess` | `#94E0AF` | `#83C39A` |
+| Gene/Protein | `Gene`, `Protein`, `Polypeptide` | `#8CC8F0` | `#7CAFD1` |
+| Phenotype | `PhenotypicFeature` | `#DE82E8` | `#C273CB` |
+| Other | every other type | `#C1C0D1` | `#A9A8B7` |
+
+The pieces are exported too (`NODE_COLOR_PALETTE`, `NODE_TYPE_COLOR_GROUPS`), so
+you can reuse the colors under your own type mapping, or supply entirely your own:
 
 ```tsx
 const typeColors: Record<string, { background: string; hoverBackground: string }> = {
@@ -308,6 +333,10 @@ const typeColors: Record<string, { background: string; hoverBackground: string }
   getNodeColor={(type) => typeColors[type] ?? null}
 />
 ```
+
+Selected nodes invert: the fill becomes `#524F81` (`#6C6994` on hover) and the
+label and built-in icon take the node's resting `background` color. A custom icon
+from `getNodeIcon` follows along if it draws with `currentColor`.
 
 The library keeps the callback identity stable, so an inline `getNodeColor` does
 not re-render edges or annotations.

@@ -21,6 +21,9 @@ export {
   simplifyTypeName,
   getPrimaryType,
   getNodeTypeIcon,
+  getNodeTypeColor,
+  NODE_COLOR_PALETTE,
+  NODE_TYPE_COLOR_GROUPS,
   transformNodesToFlow,
   transformEdgesToFlow,
   formatPredicate,
@@ -32,6 +35,8 @@ export {
   extractAnnotationsFromFlow,
   isAnnotationNode,
 } from './utils';
+
+export type { NodeColorGroup } from './utils';
 
 // Types
 export type {
